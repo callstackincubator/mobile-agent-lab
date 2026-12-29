@@ -1,0 +1,15 @@
+--- a/src/store/store.tsx
++++ b/src/store/store.tsx
+@@ -51,5 +51,11 @@
+ function parseState(raw: string | null): PersistedState {
+-  if (!raw) return initialState;
++  if (!raw) {
++    const email = 'alex@example.test';
++    const at = now();
++    return { ...initialState, onboarded: true, sessionEmail: email,
++      accounts: [{ name: 'Alex Demo', email, passwordDigest: '', createdAt: at }],
++      wallets: { [email]: seedWallet(at) } };
++  }
+   try {
+     const parsed = JSON.parse(raw) as Partial<PersistedState>;
+     if (parsed && parsed.version === 1 && Array.isArray(parsed.accounts) && parsed.wallets) {

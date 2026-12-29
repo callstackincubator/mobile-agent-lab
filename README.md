@@ -1,5 +1,9 @@
 # Mobile Agent Lab
 
+For the Linux-hosted agent with Java recompilation, Expo Fast Refresh and iOS builds, see [Cloud Wallet](cloud/README.md). To replay all three recorded runs offline, run `node cloud/replay.mjs` with Node 24 and open `build/cloud/Wallet.html`. This uses the bundled sample data and makes no network requests.
+
+## Original Android demo
+
 A local coding agent edits a small synthetic Wallet. Vercel Sandbox compiles and signs the edited Android app. DeviceRouter supplies an ADC phone, and agent-device verifies a visible label, freezes a sample card and restores it. Watch the timeline, inspect the patch, or scrub the captured screens. Only the build runs in Vercel Sandbox.
 
 ![Wallet after the Android test](preview.png)

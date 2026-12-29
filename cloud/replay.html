@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet • Mobile Agent Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101212;color:#edf2f1;font:16px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:3vw}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:32px}small,time,footer{color:#a6b2b1;font:13px/1.6 ui-monospace,monospace}b{letter-spacing:-.03em;font-size:20px}b:before{content:'◆';color:#52e0ad;margin-right:10px}button{background:#1b201f;color:inherit;border:1px solid #343838;border-radius:20px;cursor:pointer;padding:9px 16px;font:inherit;font-size:14px}button[aria-pressed=true]{color:#102a21;background:#79efc4;border-color:#79efc4}article{display:grid;grid-template-columns:1.55fr 1fr;gap:5%;margin-top:30px}h1{font-size:clamp(23px,3vw,34px);line-height:1.18;margin:10px 0 22px;letter-spacing:-.035em}pre{padding:16px;border:1px solid #343838;border-radius:12px;font:13px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#79efc4;background:#151a18}section{min-width:0}figure{margin:0;display:grid;align-content:center;justify-items:center;gap:12px;background:radial-gradient(ellipse,#25443a,#141817 74%);border-radius:24px;padding:22px}img{max-width:100%;max-height:60vh;border-radius:15px;box-shadow:0 12px 35px #0006}#steps div{display:flex;align-items:center;gap:16px;font-size:14px;padding:5px 0}time{min-width:65px;text-align:right}#steps div:last-child{color:#79efc4}footer{margin:24px 0} @media(max-width:700px){article{display:flex;flex-direction:column;gap:22px}main{padding:20px}nav{gap:6px}button{padding:8px 10px}}
+</style>
+<main><header><b>Mobile Agent Lab</b><small>Recorded runs · Wallet</small></header><nav></nav>
+<article><section><small id="meta"></small><h1></h1><pre></pre><div id="steps"></div></section><figure><img alt="Wallet device capture"><nav id="captures"></nav></figure></article>
+<footer>GPT-6 Luna via AI Gateway · Vercel Sandbox · DeviceRouter<br>Times start inside Linux after snapshot restore. Screens are saved device captures.</footer></main>
+<script>
+const runs=/*RUNS*/;
+const $=q=>document.querySelector(q);
+function select(parent,items,show){
+ parent.replaceChildren();
+ items.forEach((text,i)=>{
+ const b=document.createElement('button');b.textContent=text;
+ b.onclick=()=>{for(const sibling of parent.children)sibling.setAttribute('aria-pressed',String(sibling===b));show(i)};
+ parent.append(b);
+ });
+ parent.lastChild.click();
+}
+const names={native:'Android · Java',expo:'Android · Fast Refresh',ios:'iOS · Expo'};
+const paths={native:'Linux SDK → ADC',expo:'Metro → ADC',ios:'DeviceRouter build → iOS Simulator'};
+select($('nav'),runs.map(r=>names[r.name]),index=>{
+ const {events,name}=runs[index];
+ $('#meta').textContent=paths[name];
+ $('h1').textContent=events[0].prompt;
+ $('pre').textContent=events.find(e=>e.diff).diff.split('\n').filter((_,i)=>i!==1).map(l=>l.replace(/^([+-]) +/,'$1 ')).join('\n');
+ $('#steps').replaceChildren();
+ for(const event of events){
+ const row=document.createElement('div'), t=document.createElement('time');
+ t.textContent=(event.at/1000).toFixed(2)+'s';row.append(t,event.text);$('#steps').append(row);
+ }
+ const images=events.filter(e=>e.image);
+ select($('#captures'),images.map((_,i)=>images.length===1?'Verified screen':i?'After':'Before'),i=>$('img').src=images[i].image);
+});
+</script>

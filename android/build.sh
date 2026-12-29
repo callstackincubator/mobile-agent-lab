@@ -2,8 +2,8 @@
 # Adapted from callstackincubator/device-router-ci-examples (MIT, see android/LICENSE).
 set -euo pipefail
 
-tools="${ANDROID_HOME:?Set ANDROID_HOME to your Android SDK}/build-tools/35.0.0"
-sdk="$ANDROID_HOME/platforms/android-35/android.jar"
+tools="${ANDROID_HOME:?Set ANDROID_HOME to your Android SDK}/build-tools/${ANDROID_BUILD_TOOLS:-35.0.0}"
+sdk="$ANDROID_HOME/platforms/android-${ANDROID_PLATFORM:-35}/android.jar"
 mkdir -p build
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
