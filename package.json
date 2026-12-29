@@ -1,0 +1,25 @@
+{
+  "name": "mobile-agent-lab",
+  "version": "1.0.0",
+  "description": "Replay a Wallet change built on Vercel Sandbox and checked on DeviceRouter.",
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "start": "node --env-file-if-exists=.env.local server.mjs",
+    "export": "node scripts/export.mjs",
+    "test:ui": "node scripts/check-ui.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource/geist-mono": "^6.0.1",
+    "@vercel/sandbox": "^5.4.1",
+    "diff": "^10.0.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

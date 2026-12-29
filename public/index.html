@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wallet · Mobile Agent Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><rect x="7" y="2" width="18" height="28" rx="5"/><path d="M1 14h10l4 6 4-9 3 4h9"/></svg>Mobile Agent Lab</div><div class="partners"><i class="triangle"></i> Vercel Sandbox <span>×</span><i class="router"></i> DeviceRouter</div></header>
+<main><section class="work"><div class="row"><div class="crumb"><span class="appicon">W</span> Wallet <span>/</span> Android</div><button id="new">＋ New run</button></div>
+<h1>Build &amp; test</h1>
+<div class="task"><small>Task</small><p id="prompt"></p></div>
+<nav><button id="timeline" class="selected">Timeline</button><button id="diff">Code changes</button><span class="grow"></span><span id="status" role="status"></span></nav>
+<div id="steps"></div><pre id="code" hidden></pre>
+<div class="footer"><button id="sample">Load sample</button><button id="save">Export replay ↓</button><label>Import replay<input type="file" id="file" accept=".json" hidden></label></div></section>
+<section class="stage">
+<div class="top"><small id="source">Device preview</small><span id="mode"></span></div>
+<div class="canvas"><div id="build"><div class="cube"><i class="triangle"></i></div><h2>Vercel Sandbox</h2><p id="progress"></p><pre id="terminal"></pre><div class="track"><i></i></div></div>
+<div id="phone" hidden><img alt="Wallet on the Android test device"><iframe title="Watch-only Android device" referrerpolicy="no-referrer" hidden></iframe></div></div>
+<div class="bottom"><p id="caption"></p><div class="controls"><button id="play">Replay</button><span id="time"></span><input type="range" min="0" step="1" id="seek" aria-label="Replay position"><span id="length"></span><button id="speed">1×</button></div></div>
+</section></main>
+<dialog><form><div class="row"><b>New Wallet run</b><button type="button" id="close" aria-label="Close">✕</button></div><p>Edit the sample app’s headline, theme or balance visibility. The runner checks a visible label, freezes the card and restores it.</p>
+<textarea maxlength="600" required aria-label="Task"></textarea><div id="ideas"><button type="button">Dark mode</button><button type="button">Hide balance</button><button type="button">Rename wallet</button></div>
+<label class="consent"><input type="checkbox" required> I approve one Android session (5 min, $0.50 cap), plus a Vercel Sandbox build and Codex usage billed separately.</label><button class="primary">Run on Vercel Sandbox ↗</button></form></dialog>
+<script type="module" src="/app.js"></script></body></html>
